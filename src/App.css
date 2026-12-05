@@ -4,3 +4,38 @@ body,
     height: 100%;
     margin: 0;
 }
+.flex-container {
+    width: 700px;
+    height: 300px;
+    display: flex;
+    /* 8. Распределяем элементы по всей оси X с одинаковыми промежутками */
+    justify-content: space-between;
+    /* По умолчанию все элементы прижаты к верху */
+    align-items: flex-start;
+}
+
+/* 3 и 4. Круги (100x100, цвет #DAA520) */
+.flex-container div {
+    width: 100px;
+    height: 100px;
+    background-color: #daa520;
+    /* Делаем круги */
+    border-radius: 50%;
+}
+
+/* 5. Первый и пятый прижаты к верхнему краю (по умолчанию) */
+.flex-container div:nth-child(1),
+.flex-container div:nth-child(5) {
+    align-self: flex-start;
+}
+
+/* 6. Второй и четвертый посередине по оси Y */
+.flex-container div:nth-child(2),
+.flex-container div:nth-child(4) {
+    align-self: center;
+}
+
+/* 7. Третий должен быть ВНИЗУ по оси Y */
+.flex-container div:nth-child(3) {
+    align-self: flex-end;
+}
